@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio FP – Gestión de Ventas y Espacios Comerciales</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #080d1a;
+    --navy2: #111827;
+    --gold: #d4a843;
+    --gold-light: #f0cc7a;
+    --white: #f5f0e8;
+    --gray: #8a8f9e;
+    --accent: #e05a2b;
+    --card-bg: #121929;
+    --border: rgba(212,168,67,0.2);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--navy);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(8,13,26,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 2rem; height: 64px;
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem; font-weight: 700;
+    color: var(--gold); letter-spacing: 0.05em;
+    cursor: pointer;
+  }
+  .nav-links { display: flex; gap: 0.25rem; }
+  .nav-link {
+    background: none; border: none; cursor: pointer;
+    color: var(--gray); font-family: 'DM Sans', sans-serif;
+    font-size: 0.82rem; font-weight: 500; letter-spacing: 0.08em;
+    text-transform: uppercase; padding: 0.4rem 0.75rem;
+    border-radius: 4px; transition: color 0.2s, background 0.2s;
+  }
+  .nav-link:hover, .nav-link.active { color: var(--white); background: rgba(212,168,67,0.1); }
+  .nav-link.active { color: var(--gold); }
+  .back-btn {
+    display: none; align-items: center; gap: 0.5rem;
+    background: none; border: 1px solid var(--border);
+    color: var(--gray); cursor: pointer; padding: 0.35rem 0.9rem;
+    border-radius: 4px; font-size: 0.82rem; font-family: 'DM Sans', sans-serif;
+    transition: all 0.2s;
+  }
+  .back-btn:hover { color: var(--gold); border-color: var(--gold); }
+
+  /* ── PAGES ── */
+  .page { display: none; min-height: 100vh; padding-top: 64px; }
+  .page.active { display: block; }
+
+  /* ── HOME ── */
+  .hero {
+    position: relative; overflow: hidden;
+    min-height: 92vh; display: flex; flex-direction: column;
+    justify-content: center; padding: 6rem 4rem 4rem;
+  }
+  .hero-grid {
+    position: absolute; inset: 0; opacity: 0.04;
+    background-image: linear-gradient(var(--gold) 1px, transparent 1px),
+      linear-gradient(90deg, var(--gold) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .hero-tag {
+    display: inline-block; font-size: 0.72rem; font-weight: 600;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--gold); border: 1px solid var(--gold);
+    padding: 0.3rem 0.8rem; border-radius: 2px; margin-bottom: 2rem;
+    animation: fadeUp 0.6s ease both;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 7vw, 6rem); font-weight: 900;
+    line-height: 1.05; max-width: 800px;
+    animation: fadeUp 0.6s 0.1s ease both;
+  }
+  .hero h1 em { font-style: italic; color: var(--gold); }
+  .hero-sub {
+    font-size: 1.1rem; color: var(--gray); max-width: 560px;
+    margin-top: 1.5rem; line-height: 1.7;
+    animation: fadeUp 0.6s 0.2s ease both;
+  }
+  .hero-cta {
+    display: flex; gap: 1rem; margin-top: 2.5rem; flex-wrap: wrap;
+    animation: fadeUp 0.6s 0.3s ease both;
+  }
+  .btn-primary {
+    background: var(--gold); color: var(--navy);
+    border: none; cursor: pointer; padding: 0.75rem 2rem;
+    font-family: 'DM Sans', sans-serif; font-size: 0.9rem;
+    font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
+    border-radius: 3px; transition: all 0.2s;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-1px); }
+  .btn-outline {
+    background: transparent; color: var(--white);
+    border: 1px solid rgba(245,240,232,0.25); cursor: pointer;
+    padding: 0.75rem 2rem; font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem; font-weight: 500; border-radius: 3px;
+    transition: all 0.2s;
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+  .home-stats {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 1px; background: var(--border); border: 1px solid var(--border);
+    margin: 4rem 4rem 0; border-radius: 4px; overflow: hidden;
+  }
+  .stat-item {
+    background: var(--navy); padding: 2rem 1.5rem;
+    text-align: center;
+  }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.4rem; font-weight: 900; color: var(--gold);
+  }
+  .stat-label { font-size: 0.78rem; color: var(--gray); letter-spacing: 0.08em; text-transform: uppercase; margin-top: 0.3rem; }
+
+  .section { padding: 5rem 4rem; }
+  .section-label {
+    font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 0.75rem; font-weight: 600;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 700;
+    line-height: 1.2; max-width: 700px;
+  }
+  .section-title em { font-style: italic; color: var(--gold); }
+
+  .home-intro-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4rem;
+    margin-top: 3rem; align-items: start;
+  }
+  .intro-text p { color: var(--gray); line-height: 1.8; margin-bottom: 1rem; }
+  .intro-text p strong { color: var(--white); }
+
+  .salidas-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(220px,1fr));
+    gap: 1rem; margin-top: 2rem;
+  }
+  .salida-card {
+    background: var(--card-bg); border: 1px solid var(--border);
+    padding: 1.5rem; border-radius: 6px; transition: all 0.2s;
+  }
+  .salida-card:hover { border-color: var(--gold); transform: translateY(-2px); }
+  .salida-icon { font-size: 1.6rem; margin-bottom: 0.75rem; }
+  .salida-card h4 { font-size: 0.9rem; font-weight: 600; margin-bottom: 0.4rem; }
+  .salida-card p { font-size: 0.82rem; color: var(--gray); line-height: 1.5; }
+
+  .skills-wrap { margin-top: 2rem; }
+  .skill-row { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; }
+  .skill-name { font-size: 0.85rem; min-width: 180px; color: var(--gray); }
+  .skill-bar { flex: 1; height: 4px; background: rgba(255,255,255,0.08); border-radius: 2px; overflow: hidden; }
+  .skill-fill { height: 100%; background: linear-gradient(90deg, var(--gold), var(--accent)); border-radius: 2px; animation: growBar 1s ease both; }
+  @keyframes growBar { from { width: 0 !important; } }
+
+  /* ── COURSE PAGE ── */
+  .course-header {
+    padding: 4rem 4rem 2rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .course-year {
+    font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--gold); font-weight: 600;
+  }
+  .course-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 900;
+    margin-top: 0.5rem; line-height: 1.1;
+  }
+  .course-header p { color: var(--gray); max-width: 600px; margin-top: 1rem; }
+
+  .modules-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(300px,1fr));
+    gap: 1.5rem; padding: 3rem 4rem;
+  }
+  .module-card {
+    background: var(--card-bg); border: 1px solid var(--border);
+    border-radius: 8px; padding: 2rem; cursor: pointer;
+    transition: all 0.25s; position: relative; overflow: hidden;
+  }
+  .module-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0;
+    height: 3px; background: linear-gradient(90deg, var(--gold), var(--accent));
+    transform: scaleX(0); transform-origin: left; transition: transform 0.3s;
+  }
+  .module-card:hover { border-color: rgba(212,168,67,0.4); transform: translateY(-3px); box-shadow: 0 12px 40px rgba(0,0,0,0.4); }
+  .module-card:hover::before { transform: scaleX(1); }
+  .module-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem; font-weight: 900; color: rgba(212,168,67,0.15);
+    line-height: 1; margin-bottom: 1rem;
+  }
+  .module-card h3 { font-size: 1.05rem; font-weight: 600; line-height: 1.3; margin-bottom: 0.75rem; }
+  .module-card p { font-size: 0.83rem; color: var(--gray); line-height: 1.6; }
+  .module-arrow {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    margin-top: 1.25rem; font-size: 0.78rem; color: var(--gold);
+    font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+  }
+
+  /* ── MODULE DETAIL PAGE ── */
+  .module-detail-header {
+    padding: 3.5rem 4rem 2.5rem;
+    background: linear-gradient(135deg, var(--navy2) 0%, var(--navy) 100%);
+    border-bottom: 1px solid var(--border);
+  }
+  .module-detail-header .course-year { margin-bottom: 0.5rem; }
+  .module-detail-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 4vw, 3rem); font-weight: 900;
+    line-height: 1.15;
+  }
+
+  .slide-container { padding: 3rem 4rem; }
+  .slide {
+    background: var(--card-bg); border: 1px solid var(--border);
+    border-radius: 10px; overflow: hidden; margin-bottom: 2rem;
+  }
+  .slide-header {
+    background: linear-gradient(135deg, #161f33, #1a2540);
+    padding: 1.25rem 2rem; display: flex; align-items: center;
+    gap: 0.75rem; border-bottom: 1px solid var(--border);
+  }
+  .slide-num {
+    font-size: 0.68rem; font-weight: 700; letter-spacing: 0.15em;
+    text-transform: uppercase; color: var(--gold);
+    background: rgba(212,168,67,0.1); border: 1px solid var(--border);
+    padding: 0.2rem 0.6rem; border-radius: 3px;
+  }
+  .slide-header h3 { font-size: 1rem; font-weight: 600; }
+  .slide-body { padding: 2rem; }
+  .slide-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .slide-col h4 {
+    font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--gold); font-weight: 600; margin-bottom: 1rem;
+    padding-bottom: 0.5rem; border-bottom: 1px solid var(--border);
+  }
+  .slide-col ul { list-style: none; padding: 0; }
+  .slide-col ul li {
+    font-size: 0.88rem; color: var(--gray); padding: 0.4rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    display: flex; gap: 0.5rem; align-items: flex-start;
+  }
+  .slide-col ul li::before { content: '→'; color: var(--gold); flex-shrink: 0; }
+  .slide-col p { font-size: 0.88rem; color: var(--gray); line-height: 1.7; }
+
+  .tag-cloud { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .tag {
+    font-size: 0.75rem; padding: 0.3rem 0.8rem;
+    background: rgba(212,168,67,0.08); border: 1px solid var(--border);
+    border-radius: 20px; color: var(--gray);
+  }
+
+  .work-placeholder {
+    border: 2px dashed rgba(212,168,67,0.25); border-radius: 8px;
+    padding: 3rem 2rem; text-align: center;
+    background: rgba(212,168,67,0.02);
+  }
+  .work-placeholder .ph-icon { font-size: 2.5rem; margin-bottom: 1rem; opacity: 0.5; }
+  .work-placeholder p { color: var(--gray); font-size: 0.85rem; }
+  .work-placeholder strong { color: var(--gold); }
+
+  .reflection-box {
+    background: linear-gradient(135deg, rgba(224,90,43,0.08), rgba(212,168,67,0.05));
+    border: 1px solid rgba(224,90,43,0.2);
+    border-radius: 8px; padding: 2rem;
+  }
+  .reflection-box p { color: var(--gray); font-size: 0.9rem; line-height: 1.8; }
+  .reflection-box em { color: var(--white); font-style: italic; }
+
+  /* ── CONCLUSIÓN ── */
+  .conclusion-hero {
+    padding: 5rem 4rem 3rem;
+    background: linear-gradient(160deg, #0d1524, var(--navy));
+    position: relative; overflow: hidden;
+  }
+  .conclusion-hero::after {
+    content: '"'; position: absolute; right: 3rem; top: 1rem;
+    font-family: 'Playfair Display', serif;
+    font-size: 20rem; color: rgba(212,168,67,0.04); line-height: 1;
+    pointer-events: none;
+  }
+  .conclusion-hero h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.8rem); font-weight: 900;
+    line-height: 1.1; max-width: 700px;
+  }
+  .conclusion-hero h2 em { font-style: italic; color: var(--gold); }
+
+  .conclusion-blocks { padding: 3rem 4rem; display: grid; gap: 1.5rem; }
+  .c-block {
+    background: var(--card-bg); border: 1px solid var(--border);
+    border-radius: 8px; padding: 2.5rem; position: relative;
+    overflow: hidden;
+  }
+  .c-block-accent {
+    position: absolute; left: 0; top: 0; bottom: 0; width: 4px;
+  }
+  .c-block h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem; margin-bottom: 1rem; padding-left: 1.5rem;
+  }
+  .c-block p { color: var(--gray); line-height: 1.85; padding-left: 1.5rem; font-size: 0.92rem; }
+  .c-block p em { color: var(--white); font-style: italic; }
+
+  .verdict {
+    margin: 0 4rem 4rem; padding: 3rem;
+    background: linear-gradient(135deg, rgba(212,168,67,0.08), rgba(224,90,43,0.05));
+    border: 1px solid rgba(212,168,67,0.25); border-radius: 10px;
+    text-align: center;
+  }
+  .verdict-quote {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.2rem, 3vw, 1.8rem);
+    font-style: italic; line-height: 1.5; color: var(--white);
+    max-width: 700px; margin: 0 auto 1.5rem;
+  }
+  .verdict p { color: var(--gray); font-size: 0.88rem; }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .fade-in { animation: fadeUp 0.5s ease both; }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--border); padding: 2rem 4rem;
+    display: flex; align-items: center; justify-content: space-between;
+    color: var(--gray); font-size: 0.78rem;
+  }
+  footer span { color: var(--gold); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    .hero, .section, .course-header, .modules-grid, .slide-container,
+    .conclusion-hero, .conclusion-blocks, .verdict, footer { padding-left: 1.5rem; padding-right: 1.5rem; }
+    .home-stats { margin: 2rem 1.5rem 0; }
+    .home-intro-grid, .slide-cols { grid-template-columns: 1fr; gap: 2rem; }
+    .nav-links { gap: 0; }
+    .nav-link { padding: 0.35rem 0.5rem; font-size: 0.72rem; }
+    .modules-grid { padding: 2rem 1.5rem; grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo" onclick="showPage('home')">GVEC · Portfolio</div>
+  <div class="nav-links">
+    <button class="nav-link active" onclick="showPage('home')" id="nav-home">Inicio</button>
+    <button class="nav-link" onclick="showPage('curso1')" id="nav-curso1">1er Curso</button>
+    <button class="nav-link" onclick="showPage('curso2')" id="nav-curso2">2º Curso</button>
+    <button class="nav-link" onclick="showPage('conclusion')" id="nav-conclusion">Conclusión</button>
+  </div>
+  <button class="back-btn" id="back-btn" onclick="goBack()">← Volver</button>
+</nav>
+
+<!-- ══════════════════════════════════════════
+     HOME
+══════════════════════════════════════════ -->
+<div id="page-home" class="page active">
+
+  <div class="hero">
+    <div class="hero-grid"></div>
+    <div class="hero-tag">Grado Superior · Formación Profesional</div>
+    <h1>Gestión de <em>Ventas</em> y Espacios Comerciales</h1>
+    <p class="hero-sub">Un ciclo formativo que te prepara para comprender cómo funcionan las empresas desde dentro: desde la estrategia de marketing hasta el escaparate de una tienda.</p>
+    <div class="hero-cta">
+      <button class="btn-primary" onclick="showPage('curso1')">Ver 1er Curso →</button>
+      <button class="btn-outline" onclick="showPage('conclusion')">Reflexión Final</button>
+    </div>
+  </div>
+
+  <div class="home-stats">
+    <div class="stat-item"><div class="stat-num">2</div><div class="stat-label">Años de ciclo</div></div>
+    <div class="stat-item"><div class="stat-num">10</div><div class="stat-label">Módulos cursados</div></div>
+    <div class="stat-item"><div class="stat-num">2000h</div><div class="stat-label">Horas formativas</div></div>
+    <div class="stat-item"><div class="stat-num">FCT</div><div class="stat-label">Prácticas incluidas</div></div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">¿Qué es este ciclo?</div>
+    <div class="section-title">Formación para el mundo <em>comercial y empresarial</em></div>
+    <div class="home-intro-grid">
+      <div class="intro-text">
+        <p>El <strong>Técnico Superior en Gestión de Ventas y Espacios Comerciales</strong> es un ciclo formativo de grado superior que prepara profesionales capaces de planificar, organizar y gestionar las actividades de venta y la imagen comercial de una empresa.</p>
+        <p>A lo largo de dos cursos, el alumnado adquiere conocimientos en <strong>marketing, finanzas, logística, técnicas de venta, merchandising y diseño de espacios</strong>, entre otras disciplinas.</p>
+        <p>No es solo aprender a vender: es entender cómo funcionan las empresas, cómo se genera y gestiona el dinero, cómo se llega al cliente y cómo se diseña la experiencia de compra.</p>
+      </div>
+      <div>
+        <div class="salidas-grid" style="grid-template-columns:1fr;">
+          <div style="background:var(--card-bg);border:1px solid var(--border);border-radius:6px;padding:1.5rem;">
+            <div style="font-size:0.72rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem;font-weight:600;">Lo que aprenderás</div>
+            <div class="skills-wrap">
+              <div class="skill-row"><span class="skill-name">Marketing y estrategia</span><div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div></div>
+              <div class="skill-row"><span class="skill-name">Gestión financiera</span><div class="skill-bar"><div class="skill-fill" style="width:75%"></div></div></div>
+              <div class="skill-row"><span class="skill-name">Técnicas de venta</span><div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div></div>
+              <div class="skill-row"><span class="skill-name">Logística</span><div class="skill-bar"><div class="skill-fill" style="width:70%"></div></div></div>
+              <div class="skill-row"><span class="skill-name">Diseño de espacios</span><div class="skill-bar"><div class="skill-fill" style="width:80%"></div></div></div>
+              <div class="skill-row"><span class="skill-name">Marketing digital</span><div class="skill-bar"><div class="skill-fill" style="width:78%"></div></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" style="padding-top:0">
+    <div class="section-label">Salidas profesionales</div>
+    <div class="section-title">¿A dónde <em>puedes llegar</em>?</div>
+    <div class="salidas-grid" style="margin-top:2rem">
+      <div class="salida-card">
+        <div class="salida-icon">🏪</div>
+        <h4>Jefe/a de ventas</h4>
+        <p>Coordinación de equipos comerciales y gestión de objetivos de venta en empresas.</p>
+      </div>
+      <div class="salida-card">
+        <div class="salida-icon">📊</div>
+        <h4>Responsable de marketing</h4>
+        <p>Planificación y ejecución de campañas de marketing y comunicación.</p>
+      </div>
+      <div class="salida-card">
+        <div class="salida-icon">🎨</div>
+        <h4>Escaparatista / Visual merchandiser</h4>
+        <p>Diseño de escaparates y espacios comerciales atractivos y funcionales.</p>
+      </div>
+      <div class="salida-card">
+        <div class="salida-icon">🚚</div>
+        <h4>Técnico/a en logística</h4>
+        <p>Gestión de almacenes, aprovisionamiento y cadena de suministro.</p>
+      </div>
+      <div class="salida-card">
+        <div class="salida-icon">💻</div>
+        <h4>Community manager / SEM</h4>
+        <p>Gestión de redes sociales, publicidad digital e investigación de mercados online.</p>
+      </div>
+      <div class="salida-card">
+        <div class="salida-icon">🤝</div>
+        <h4>Comercial / Agente de ventas</h4>
+        <p>Negociación con clientes y proveedores, gestión de cartera y cierre de ventas.</p>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div>Portfolio Fin de Ciclo · <span>GVEC Grado Superior</span></div>
+    <div>Hecho con Google Sites</div>
+  </footer>
+</div>
+
+
+<!-- ══════════════════════════════════════════
+     1ER CURSO
+══════════════════════════════════════════ -->
+<div id="page-curso1" class="page">
+  <div class="course-header">
+    <div class="course-year">Primer Curso</div>
+    <h2>Los fundamentos del <br>mundo empresarial</h2>
+    <p>Durante el primer año conocemos las bases del marketing, las finanzas y la investigación de mercados. Los módulos que forman la base conceptual de toda estrategia comercial.</p>
+  </div>
+  <div class="modules-grid">
+    <div class="module-card" onclick="showModule('politicas-marketing')">
+      <div class="module-num">01</div>
+      <h3>Políticas de Marketing</h3>
+      <p>Las 4P, segmentación, posicionamiento y estrategias de marca. La hoja de ruta de cualquier empresa para llegar a su cliente.</p>
+      <div class="module-arrow">Ver módulo →</div>
+    </div>
+    <div class="module-card" onclick="showModule('gestion-financiera')">
+      <div class="module-num">02</div>
+      <h3>Gestión Financiera y Económica de la Empresa</h3>
+      <p>Contabilidad, balances, ratios, presupuestos. Entender cómo se genera y gestiona el dinero en una organización.</p>
+      <div class="module-arrow">Ver módulo →</div>
+    </div>
+    <div class="module-card" onclick="showModule('marketing-digital')">
+      <div class="module-num">03</div>
+      <h3>Marketing Digital</h3>
+      <p>SEO, SEM, redes sociales, email marketing y analítica web. El marketing del siglo XXI aplicado a la estrategia empresarial.</p>
+      <div class="module-arrow">Ver módulo →</div>
+    </div>
+    <div class="module-card" onclick="showModule('investigacion-comercial')">
+      <div class="module-num">04</div>
+      <h3>Investigación Comercial</h3>
+      <p>Métodos de investigación de mercados, encuestas, análisis de datos y obtención de insights para la toma de decisiones.</p>
+      <div class="module-arrow">Ver módulo →</div>
+    </div>
+  </div>
+  <footer style="margin-top:2rem">
+    <div>1er Curso · <span>GVEC Grado Superior</span></div>
+    <div><button class="btn-outline" onclick="showPage('curso2')" style="font-size:0.8rem;padding:0.4rem 1rem;">2º Curso →</button></div>
+  </footer>
+</div>
+
+
+<!-- ══════════════════════════════════════════
+     2º CURSO
+══════════════════════════════════════════ -->
+<div id="page-curso2" class="page">
+  <div class="course-header">
+    <div class="course-year">Segundo Curso</div>
+    <h2>Del almacén al <br>punto de venta</h2>
+    <p>El segundo año profundiza en la operativa comercial: logística, equipos de ventas, escaparatismo y técnicas de negociación. Donde la teoría se convierte en práctica real.</p>
+  </div>
+  <div class="modules-grid">
+    <div class="module-card" onclick="showModule('logistica-aprovisionamiento')">
+      <div class="module-num">05</div>
+      <h3>Logística de Aprovisionamiento</h3>
+      <p>Gestión de compras, proveedores, pedidos y cadena de suministro. El flujo de materiales que mantiene viva a la empresa.</p>
+      <div class="module-arrow">Ver módulo →</div>
+    </div>
+    <div class="module-card" onclick="showModule('logistica-almacenamiento')">
+      <div class="module-num">06</div>
+      <h3>Logística de Almacenamiento</h3>
+      <p>Gestión de stocks, inventarios, sistemas de almacenaje y optimización de espacios físicos y digitales.</p>
+      <div class="module-arrow">Ver módulo →</div>
+    </div>
+    <div class="module-card" onclick="showModule('equipos-ventas')">
+      <div class="module-num">07</div>
+      <h3>Organización de Equipos de Ventas</h3>
+      <p>Motivación, liderazgo, planificación de rutas y gestión de la red comercial. El factor humano en el área de ventas.</p>
+      <div class="module-arrow">Ver módulo →</div>
+    </div>
+    <div class="module-card" onclick="showModule('gestion-productos')">
+      <div class="module-num">08</div>
+      <h3>Gestión de Productos y Promociones en el Punto de Venta</h3>
+      <p>Merchandising, layout de tienda, gestión por categorías y diseño de promociones para impulsar la venta.</p>
+      <div class="module-arrow">Ver módulo →</div>
+    </div>
+    <div class="module-card" onclick="showModule('tecnicas-venta')">
+      <div class="module-num">09</div>
+      <h3>Técnicas de Venta y Negociación</h3>
+      <p>El proceso de venta, manejo de objeciones, cierre y negociación con clientes y proveedores. Comunicación de alto impacto.</p>
+      <div class="module-arrow">Ver módulo →</div>
+    </div>
+    <div class="module-card" onclick="showModule('escaparatismo')">
+      <div class="module-num">10</div>
+      <h3>Escaparatismo y Diseño de Espacios Comerciales</h3>
+      <p>Diseño de escaparates, visual merchandising, iluminación y ambientación. El arte de crear experiencias de compra memorables.</p>
+      <div class="module-arrow">Ver módulo →</div>
+    </div>
+  </div>
+  <footer style="margin-top:2rem">
+    <div>2º Curso · <span>GVEC Grado Superior</span></div>
+    <div><button class="btn-outline" onclick="showPage('conclusion')" style="font-size:0.8rem;padding:0.4rem 1rem;">Conclusión →</button></div>
+  </footer>
+</div>
+
+
+<!-- ══════════════════════════════════════════
+     MÓDULO DETALLE (plantilla dinámica)
+══════════════════════════════════════════ -->
+<div id="page-module" class="page">
+  <div class="module-detail-header">
+    <div class="course-year" id="mod-breadcrumb">1er Curso · Módulo</div>
+    <h2 id="mod-title">Título del Módulo</h2>
+    <p id="mod-subtitle" style="color:var(--gray);margin-top:0.75rem;max-width:600px;"></p>
+  </div>
+  <div class="slide-container" id="mod-content"></div>
+  <footer>
+    <div id="mod-footer-label">Módulo</div>
+    <button class="btn-outline" id="mod-back-btn" onclick="history.back()" style="font-size:0.8rem;padding:0.4rem 1rem;">← Volver al curso</button>
+  </footer>
+</div>
+
+
+<!-- ══════════════════════════════════════════
+     CONCLUSIÓN
+══════════════════════════════════════════ -->
+<div id="page-conclusion" class="page">
+  <div class="conclusion-hero">
+    <div class="course-year">Reflexión Final</div>
+    <h2>Dos años de <em>va y ven</em>.<br>Lo que me llevo.</h2>
+    <p style="color:var(--gray);max-width:600px;margin-top:1rem;line-height:1.7;">Una visión honesta de lo que ha sido esta FP: las promesas incumplidas, los módulos que no conectaron, y todo lo que sí me ha quedado para siempre.</p>
+  </div>
+
+  <div class="conclusion-blocks">
+
+    <div class="c-block">
+      <div class="c-block-accent" style="background:linear-gradient(180deg,var(--gold),var(--accent))"></div>
+      <h3>📌 Lo que esperaba vs. lo que encontré</h3>
+      <p>Cuando empecé este ciclo, nos prometieron muchas cosas. La realidad fue un <em>va y ven</em> constante: malentendidos entre módulos, expectativas que no se cumplieron, y una sensación recurrente de que las piezas no encajaban del todo. Hubo módulos que no me gustaron y que sentí lejanos a lo que realmente me interesa. No todo fue como se pintó al principio.</p>
+    </div>
+
+    <div class="c-block">
+      <div class="c-block-accent" style="background:linear-gradient(180deg,#4f8ef7,#7b5ea7)"></div>
+      <h3>💡 Lo que sí me llevo (y no esperaba llevarmelo)</h3>
+      <p>Pero hay cosas que se quedan. Esta FP me ha dado <em>los principios básicos de cómo funciona una empresa</em>: cómo se gana dinero, cómo se gestiona, cómo fluye el dinero de un sitio a otro. También me ha enseñado a <em>perder el miedo a hablar en público</em>, a defender ideas delante de otros, a no paralizarme cuando alguien me mira. Y me ha dado estrategias reales de cara al cliente: cómo aproximarse, cómo argumentar, cómo cerrar.</p>
+    </div>
+
+    <div class="c-block">
+      <div class="c-block-accent" style="background:linear-gradient(180deg,#2ecc71,#16a085)"></div>
+      <h3>🚪 Las salidas profesionales: sinceramente</h3>
+      <p>Las salidas de esta FP no me entusiasman demasiado. El perfil de <em>comercial, jefe de ventas o técnico de logística</em> no es el camino que quiero seguir. Y está bien saberlo. De hecho, eso es quizás uno de los aprendizajes más valiosos: descubrir lo que no quieres es tan útil como descubrir lo que sí.</p>
+    </div>
+
+    <div class="c-block">
+      <div class="c-block-accent" style="background:linear-gradient(180deg,var(--accent),#c0392b)"></div>
+      <h3>🔄 ¿Lo volvería a hacer?</h3>
+      <p>Si volviera a tener que escoger, <em>no lo haría</em>. Hay caminos que encajan mejor con lo que busco. Pero tampoco me arrepiento. Nada de lo vivido aquí ha sido tiempo perdido. Me ha servido para <em>saber lo que quiero y, sobre todo, lo que no quiero</em>. A veces eso tiene más valor que encontrar el camino perfecto a la primera.</p>
+    </div>
+
+  </div>
+
+  <div class="verdict">
+    <div class="verdict-quote">"No me arrepiento de nada, porque me ha servido para saber exactamente lo que quiero y lo que no quiero en mi vida profesional."</div>
+    <p>· Reflexión personal de fin de ciclo ·</p>
+  </div>
+
+  <footer>
+    <div>Fin de Ciclo · <span>GVEC Grado Superior</span></div>
+    <div>Portfolio completo</div>
+  </footer>
+</div>
+
+
+<script>
+// ──────────────────────────────────────────
+//  MODULE DATA
+// ──────────────────────────────────────────
+const modules = {
+  'politicas-marketing': {
+    course: '1er Curso',
+    title: 'Políticas de Marketing',
+    subtitle: 'Aprende a construir la estrategia que conecta una empresa con su mercado.',
+    content: buildModuleContent(
+      ['Marketing mix (producto, precio, distribución y comunicación)', 'Segmentación de mercados y definición del público objetivo', 'Posicionamiento y diferenciación de marca', 'Ciclo de vida del producto', 'Estrategias de precios y distribución', 'Plan de marketing: estructura y elaboración'],
+      ['Diseñar campañas de lanzamiento de producto', 'Definir a qué público dirigir los esfuerzos de comunicación', 'Establecer precios competitivos con argumentos sólidos', 'Crear estrategias de distribución multicanal', 'Analizar la competencia y buscar ventajas diferenciadoras'],
+      ['Marketing', 'Segmentación', 'Branding', 'Precio', 'Distribución', 'Comunicación', 'DAFO', 'Buyer Persona', 'Plan de Marketing'],
+      'En este módulo analicé estrategias de marcas reales como caso de estudio y elaboré un plan de marketing completo para un producto ficticio, aplicando todas las herramientas vistas en clase.'
+    )
+  },
+  'gestion-financiera': {
+    course: '1er Curso',
+    title: 'Gestión Financiera y Económica de la Empresa',
+    subtitle: 'Entender cómo se genera, gestiona y controla el dinero en una empresa.',
+    content: buildModuleContent(
+      ['El patrimonio empresarial: activo, pasivo y neto', 'Contabilidad básica: asientos, libro diario y mayor', 'Balance de situación y cuenta de resultados', 'Ratios financieros: liquidez, endeudamiento, rentabilidad', 'Presupuestos y planificación financiera', 'Fuentes de financiación: recursos propios vs. ajenos'],
+      ['Leer e interpretar las cuentas anuales de una empresa', 'Detectar problemas de liquidez antes de que se vuelvan críticos', 'Elaborar presupuestos y controlar desviaciones', 'Analizar si una empresa es rentable o está sobreendeudada', 'Comunicarse con asesores financieros y contables'],
+      ['Contabilidad', 'Balance', 'Activo', 'Pasivo', 'ROE', 'Liquidez', 'Cash Flow', 'Presupuesto', 'Amortización', 'Financiación'],
+      'Ejercicios prácticos de contabilidad y análisis de balances reales. Aprendí a leer los estados financieros de empresas cotizadas y a detectar señales de alarma en sus cuentas.'
+    )
+  },
+  'marketing-digital': {
+    course: '1er Curso',
+    title: 'Marketing Digital',
+    subtitle: 'Las herramientas digitales que hoy definen cómo las empresas llegan a sus clientes.',
+    content: buildModuleContent(
+      ['SEO: posicionamiento orgánico en buscadores', 'SEM: publicidad en Google Ads y redes sociales', 'Email marketing y automatización', 'Community management y estrategia de contenidos', 'Analítica web: Google Analytics y métricas clave', 'E-commerce y venta online'],
+      ['Crear y gestionar campañas de publicidad online', 'Optimizar la presencia orgánica de una web', 'Medir el retorno de inversión de campañas digitales', 'Gestionar las redes sociales con criterio estratégico', 'Diseñar embudos de conversión eficaces'],
+      ['SEO', 'SEM', 'Google Ads', 'Redes sociales', 'Email marketing', 'Conversión', 'KPI', 'Analytics', 'Inbound', 'CPC', 'CTR'],
+      'Creé una campaña digital completa para un negocio local: desde la estrategia en redes sociales hasta la configuración básica de anuncios en Google Ads y el análisis de resultados.'
+    )
+  },
+  'investigacion-comercial': {
+    course: '1er Curso',
+    title: 'Investigación Comercial',
+    subtitle: 'Obtener datos del mercado para tomar decisiones informadas.',
+    content: buildModuleContent(
+      ['Tipos de investigación: cualitativa y cuantitativa', 'Diseño de encuestas y cuestionarios', 'Entrevistas en profundidad y grupos de discusión', 'Fuentes de información primarias y secundarias', 'Análisis de datos e interpretación de resultados', 'El informe de investigación: estructura y presentación'],
+      ['Detectar necesidades no satisfechas en el mercado', 'Validar ideas de negocio antes de invertir', 'Conocer la opinión real de los clientes', 'Analizar tendencias y comportamientos de compra', 'Fundamentar decisiones estratégicas con datos'],
+      ['Encuesta', 'Focus Group', 'Muestra', 'Datos primarios', 'Datos secundarios', 'Análisis SPSS', 'Informe', 'Tendencias', 'Insights'],
+      'Diseñé y apliqué una encuesta de satisfacción a consumidores reales, analicé los resultados y presenté las conclusiones en un informe con recomendaciones estratégicas.'
+    )
+  },
+  'logistica-aprovisionamiento': {
+    course: '2º Curso',
+    title: 'Logística de Aprovisionamiento',
+    subtitle: 'Todo lo que ocurre antes de que el producto llegue al punto de venta.',
+    content: buildModuleContent(
+      ['La función de compras en la empresa', 'Selección y evaluación de proveedores', 'Gestión de pedidos y control de entregas', 'Condiciones de compra: incoterms, plazos y precios', 'Stock de seguridad y punto de pedido', 'Documentación comercial: albaranes, facturas, pedidos'],
+      ['Negociar con proveedores para obtener mejores condiciones', 'Gestionar la cadena de suministro de una empresa', 'Reducir costes de aprovisionamiento sin perder calidad', 'Controlar que las entregas lleguen en plazo y forma', 'Gestionar la documentación logística correctamente'],
+      ['Incoterms', 'Proveedor', 'Pedido', 'Stock de seguridad', 'Lead time', 'Albarán', 'Factura', 'JIT', 'Licitación', 'Homologación'],
+      'Simulación de un proceso completo de compras: búsqueda de proveedores, solicitud de presupuestos, negociación de condiciones y tramitación de la documentación.'
+    )
+  },
+  'logistica-almacenamiento': {
+    course: '2º Curso',
+    title: 'Logística de Almacenamiento',
+    subtitle: 'Organizar, controlar y optimizar el espacio y el flujo de mercancías.',
+    content: buildModuleContent(
+      ['Tipos de almacenes y sistemas de almacenaje', 'Gestión de inventarios: métodos FIFO, LIFO, FEFO', 'Software de gestión de almacenes (SGA)', 'Optimización de rutas internas y preparación de pedidos', 'Indicadores de rendimiento logístico (KPIs)', 'Normativa de seguridad en almacenes'],
+      ['Diseñar la distribución óptima de un almacén', 'Minimizar errores en la gestión de stock', 'Implementar sistemas de trazabilidad de productos', 'Reducir tiempos de preparación de pedidos', 'Controlar el coste de almacenamiento'],
+      ['FIFO', 'LIFO', 'SGA', 'Picking', 'Packing', 'SKU', 'Inventario', 'Trazabilidad', 'Código de barras', 'KPI logístico'],
+      'Realizamos una práctica de gestión de inventario con software de simulación, calculando rotaciones de stock y diseñando la distribución de un almacén real.'
+    )
+  },
+  'equipos-ventas': {
+    course: '2º Curso',
+    title: 'Organización de Equipos de Ventas',
+    subtitle: 'El factor humano que convierte una estrategia comercial en resultados reales.',
+    content: buildModuleContent(
+      ['Estructura del equipo comercial: perfiles y funciones', 'Reclutamiento y selección de personal de ventas', 'Motivación y sistemas de incentivos', 'Planificación de rutas y gestión del territorio', 'Fijación y control de objetivos de venta', 'Formación continua del equipo comercial'],
+      ['Diseñar una red comercial adaptada a cada empresa', 'Crear sistemas de incentivos que motiven sin distorsionar', 'Gestionar conflictos en el equipo de ventas', 'Evaluar el rendimiento de cada comercial', 'Planificar la formación continua del equipo'],
+      ['Dirección de ventas', 'KPI comercial', 'Motivación', 'Comisiones', 'Cuota de ventas', 'Ruta comercial', 'CRM', 'Onboarding', 'Evaluación del desempeño'],
+      'Desarrollamos un proyecto grupal de diseño de una estructura comercial para una empresa: perfiles necesarios, plan de incentivos y sistema de evaluación del rendimiento.'
+    )
+  },
+  'gestion-productos': {
+    course: '2º Curso',
+    title: 'Gestión de Productos y Promociones en el Punto de Venta',
+    subtitle: 'Merchandising: el arte de vender sin hablar.',
+    content: buildModuleContent(
+      ['Gestión por categorías: surtido y lineal', 'Merchandising: zonas calientes y frías', 'El lineal: planogramas y facing', 'Promociones en el punto de venta: tipos y eficacia', 'Señalética y comunicación en tienda', 'Análisis de rentabilidad por metro lineal'],
+      ['Diseñar la distribución de una tienda para maximizar ventas', 'Crear promociones efectivas según el tipo de producto', 'Analizar qué productos son más rentables por espacio ocupado', 'Gestionar el surtido: qué entra, qué sale y por qué', 'Comunicar ofertas de forma clara y atractiva en tienda'],
+      ['Planograma', 'Facing', 'Categorías', 'Zonas calientes', 'PLV', 'Promoción', 'Rentabilidad', 'Surtido', 'Rotación', 'Trade Marketing'],
+      'Diseñé un planograma real para una sección de tienda y elaboré una propuesta de promoción estacional con análisis de rentabilidad esperada.'
+    )
+  },
+  'tecnicas-venta': {
+    course: '2º Curso',
+    title: 'Técnicas de Venta y Negociación',
+    subtitle: 'Comunicar, persuadir y cerrar. El núcleo de la actividad comercial.',
+    content: buildModuleContent(
+      ['El proceso de venta: fases y claves de cada una', 'Técnicas de prospección y captación de clientes', 'Presentación del producto: argumentario de ventas', 'Manejo de objeciones: tipos y respuestas', 'Técnicas de cierre de ventas', 'Negociación: estilos, tácticas y estrategias'],
+      ['Estructurar un argumentario de ventas efectivo', 'Responder objeciones sin perder el hilo de la conversación', 'Detectar señales de compra y activar el cierre', 'Negociar condiciones con clientes y proveedores', 'Hablar en público y defender propuestas con seguridad'],
+      ['AIDA', 'Prospección', 'Argumentario', 'Objeciones', 'Cierre', 'Negociación', 'Win-win', 'Follow-up', 'Pipeline', 'Rapport'],
+      'Role-plays de situaciones de venta reales, presentaciones ante la clase y simulaciones de negociación. Este módulo fue clave para perder el miedo a hablar en público.'
+    )
+  },
+  'escaparatismo': {
+    course: '2º Curso',
+    title: 'Escaparatismo y Diseño de Espacios Comerciales',
+    subtitle: 'Crear espacios que atraigan, enamoren y vendan.',
+    content: buildModuleContent(
+      ['Principios del escaparatismo: composición y equilibrio', 'Teoría del color aplicada al comercio', 'Iluminación: tipos, usos y efectos', 'Materiales, soportes y elementos decorativos', 'El recorrido del cliente en tienda (customer journey)', 'Tendencias en diseño de espacios comerciales'],
+      ['Diseñar un escaparate que comunique la identidad de marca', 'Crear ambientes que inviten a entrar y a quedarse', 'Usar el color y la iluminación como herramientas de venta', 'Planificar el layout de una tienda para guiar al cliente', 'Adaptar el espacio a diferentes temporadas y campañas'],
+      ['Escaparate', 'Visual merchandising', 'Iluminación', 'Color', 'Composición', 'Layout', 'Señalética', 'Atmósfera', 'Brand experience', 'Concept store'],
+      'Proyecto final de diseño de escaparate: moodboard, bocetos, selección de materiales y montaje real o maqueta del espacio. Con fotografías del resultado final.'
+    )
+  }
+};
+
+function buildModuleContent(aprendi, empresa, tags, trabajoDesc) {
+  return `
+    <div class="slide">
+      <div class="slide-header">
+        <div class="slide-num">SLIDE 01</div>
+        <h3>¿Qué he aprendido?</h3>
+      </div>
+      <div class="slide-body">
+        <div class="slide-cols">
+          <div class="slide-col">
+            <h4>Contenidos clave</h4>
+            <ul>${aprendi.map(i=>`<li>${i}</li>`).join('')}</ul>
+          </div>
+          <div class="slide-col">
+            <h4>Herramientas y conceptos</h4>
+            <div class="tag-cloud">${tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="slide">
+      <div class="slide-header">
+        <div class="slide-num">SLIDE 02</div>
+        <h3>¿Cómo se aplica en una empresa?</h3>
+      </div>
+      <div class="slide-body">
+        <div class="slide-col" style="max-width:100%">
+          <h4>Aplicaciones reales</h4>
+          <ul>${empresa.map(i=>`<li>${i}</li>`).join('')}</ul>
+        </div>
+      </div>
+    </div>
+    <div class="slide">
+      <div class="slide-header">
+        <div class="slide-num">SLIDE 03</div>
+        <h3>Trabajos realizados</h3>
+      </div>
+      <div class="slide-body">
+        <div class="work-placeholder">
+          <div class="ph-icon">📁</div>
+          <p><strong>Aquí van tus evidencias de trabajo</strong><br>Fotografías, capturas de pantalla, bocetos, ejercicios entregados...<br>Añade imágenes o archivos de los trabajos realizados en este módulo.</p>
+        </div>
+        <div class="reflection-box" style="margin-top:1.5rem">
+          <p><em>${trabajoDesc}</em></p>
+        </div>
+      </div>
+    </div>
+    <div class="slide">
+      <div class="slide-header">
+        <div class="slide-num">SLIDE 04</div>
+        <h3>Reflexión personal</h3>
+      </div>
+      <div class="slide-body">
+        <div class="slide-cols">
+          <div class="slide-col">
+            <h4>Qué ha sido más útil</h4>
+            <p>Escribe aquí qué parte de este módulo crees que más te va a servir en el futuro, aunque sea de forma indirecta.</p>
+          </div>
+          <div class="slide-col">
+            <h4>Qué mejoraría</h4>
+            <p>Reflexiona sobre qué cambiarías del módulo: más práctica, más conexión con la realidad, mejor estructura...</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+// ──────────────────────────────────────────
+//  NAVIGATION
+// ──────────────────────────────────────────
+let currentPage = 'home';
+let prevPage = 'home';
+
+function showPage(pageId) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+  document.getElementById('page-'+pageId).classList.add('active');
+  const navEl = document.getElementById('nav-'+pageId);
+  if (navEl) navEl.classList.add('active');
+  document.getElementById('back-btn').style.display = 'none';
+  currentPage = pageId;
+  window.scrollTo(0,0);
+}
+
+function showModule(moduleId) {
+  const mod = modules[moduleId];
+  if (!mod) return;
+  prevPage = currentPage;
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-module').classList.add('active');
+  document.getElementById('mod-breadcrumb').textContent = mod.course + ' · Módulo';
+  document.getElementById('mod-title').textContent = mod.title;
+  document.getElementById('mod-subtitle').textContent = mod.subtitle;
+  document.getElementById('mod-content').innerHTML = mod.content;
+  document.getElementById('mod-footer-label').textContent = mod.title;
+  document.getElementById('mod-back-btn').onclick = () => showPage(prevPage === 'curso1' || prevPage === 'home' ? (mod.course === '1er Curso' ? 'curso1' : 'curso2') : prevPage);
+  document.getElementById('back-btn').style.display = 'flex';
+  document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+  currentPage = 'module';
+  window.scrollTo(0,0);
+}
+
+function goBack() {
+  showPage(prevPage === 'module' ? 'curso1' : prevPage);
+}
+</script>
+</body>
+</html>
